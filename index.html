@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz System</title>
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> QuizMaster
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('home')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        
+        <!-- ======================= -->
+        <!--      HOME SECTION       -->
+        <!-- ======================= -->
+        <section id="home" class="view-section active">
+            <!-- Hero Landing -->
+            <div class="hero card-surface">
+                <h1>Master Your Skills with Professional Quizzes</h1>
+                <p>Challenge yourself with our curated multiple-choice questions. Test your knowledge, track your score, and learn something new today.</p>
+                <button class="btn btn-primary btn-lg" onclick="startQuiz()">
+                    <i class="fa-solid fa-play"></i> Start Quiz
+                </button>
+            </div>
+            
+            <!-- Contact Form -->
+            <div id="contact" class="contact-card card-surface mt-2">
+                <h2><i class="fa-regular fa-envelope"></i> Contact Us</h2>
+                <p>Have a question or feedback? We'd love to hear from you!</p>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Your Email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!--      QUIZ SECTION       -->
+        <!-- ======================= -->
+        <section id="quiz" class="view-section">
+            <div class="quiz-header">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                
+                <!-- Quiz Info (Count & Timer) -->
+                <div class="quiz-info">
+                    <span id="question-count" class="badge">Question 1/5</span>
+                    <span class="timer" id="timer">
+                        <i class="fa-regular fa-clock"></i> <span id="time-left">02:30</span>
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Quiz Card -->
+            <div class="quiz-card card-surface">
+                <h2 id="question-text">Loading question...</h2>
+                <div class="options-container" id="options">
+                    <!-- Options injected dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Quiz Controls -->
+            <div class="quiz-footer">
+                <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" disabled>
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-success d-none" id="submit-btn" onclick="submitQuiz()">
+                    <i class="fa-solid fa-check"></i> Submit Quiz
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!--     RESULT SECTION      -->
+        <!-- ======================= -->
+        <section id="result" class="view-section">
+            <div class="result-card card-surface">
+                <div class="result-icon pulse" id="result-icon">
+                    <!-- Icon injected by JS (Pass/Fail) -->
+                </div>
+                <h2 id="result-title">Quiz Completed!</h2>
+                
+                <div class="score-display">
+                    Score: <span id="score">0</span> / <span id="total-score">5</span> 
+                    <div class="percentage-box"><span id="percentage">0</span>%</div>
+                </div>
+                
+                <p class="result-message" id="result-message">Analyzing your results...</p>
+                
+                <div class="result-actions">
+                    <button class="btn btn-secondary" onclick="showFeedback()">
+                        <i class="fa-solid fa-list-check"></i> Review Answers
+                    </button>
+                    <button class="btn btn-primary" onclick="restartQuiz()">
+                        <i class="fa-solid fa-rotate-right"></i> Restart Quiz
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!--     REVIEW SECTION      -->
+        <!-- ======================= -->
+        <section id="review" class="view-section">
+            <div class="review-header mb-2">
+                <h2>Detailed Feedback</h2>
+                <p>Review your correct and incorrect answers below.</p>
+            </div>
+            
+            <div id="review-container">
+                <!-- Review details injected by JS -->
+            </div>
+            
+            <div class="mt-2 text-center">
+                <button class="btn btn-primary" onclick="showSection('result')">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Results
+                </button>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 QuizMaster System. Designed for excellence.</p>
+            <div class="socials">
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-github"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
